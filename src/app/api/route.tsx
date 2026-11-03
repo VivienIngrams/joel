@@ -17,6 +17,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // A valid address is needed so replies reach the visitor
+    if (typeof email !== "string" || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) {
+      return NextResponse.json({ error: "Invalid email address" }, { status: 400 });
+    }
+
     const isCaptchaValid = await validateCaptcha(token);
 
     if (!isCaptchaValid) {
@@ -39,15 +44,18 @@ export async function POST(req: NextRequest) {
     });
 
     // Sending email
+    // Gmail only sends from the authenticated account, so the visitor goes in
+    // the display name and Reply-To: replying answers the visitor directly.
     const mail = await transporter.sendMail({
-      from: email,
+      from: { name: `${name} (via joelbardeau.com)`, address: process.env.USER },
+      replyTo: { name, address: email },
       to: "info@joelbardeau.com",
       subject: `Form submission: ${subject}`,
       html: `
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
         <p><strong>Message:</strong></p>
-        <p>${message}</p>
+        <p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>
       `,
     });
 
@@ -61,6 +69,15 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+
+// Visitor input is inserted into the email's HTML, so neutralise any markup
+const escapeHtml = (value: unknown): string =>
+  String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 
 // Function to validate reCAPTCHA token
 const validateCaptcha = async (response_key: string): Promise<boolean> => {

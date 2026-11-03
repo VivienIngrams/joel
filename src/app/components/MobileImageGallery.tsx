@@ -92,6 +92,7 @@ const MobileImageGallery = ({ images, layout, slug, title }: ImageGalleryProps) 
                   className={`object-cover shadow-lg shadow-gray-800 ${
                     index === 0 ? 'first-image' : ''
                   }`}
+                  
                   priority={index === 0} // Add priority to the first image
                   loading={index === 0 ? 'eager' : 'lazy'} // Eager load for the first image
                 />

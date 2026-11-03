@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { PiArrowBendUpLeftLight } from 'react-icons/pi';
+import { PiArrowBendUpLeftLight } from './Icons';
 
 interface BackButtonProps {
   show: boolean;

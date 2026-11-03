@@ -2,7 +2,7 @@
 
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
-import Image from 'next/legacy/image'
+import Image from 'next/image'
 import React, { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { urlForImage } from '~/sanity/lib/sanity.image'
@@ -98,10 +98,9 @@ export function HorizontalScroll({ images, title, subtitles }: HorizontalGallery
               <Image
                 src={selectedImage}
                 alt={title}
-                layout="intrinsic"
                 width={1200}
                 height={800}
-                objectFit="contain"
+                className="max-w-full h-auto object-contain"
               />
               <button
                 className="absolute top-5 -right-12 text-gray-500 rounded-full p-1 px-2 hover:bg-white"
@@ -147,9 +146,9 @@ export function HorizontalScroll({ images, title, subtitles }: HorizontalGallery
                 <Image
                   src={urlForImage(image).url() as string}
                   alt={title}
-                  layout="fill"
+                  fill
                   sizes="100vw"
-                  className="mt-24 object-cover"
+                  className="object-cover"
                 />
                 {subtitles && subtitles[index] && (
                   <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 text-white text-center text-xl p-2 ">

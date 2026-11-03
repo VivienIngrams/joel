@@ -1,6 +1,6 @@
 import { cookies } from 'next/headers'
 import Image from 'next/image'
-import { BsChevronDoubleDown } from 'react-icons/bs'
+import { BsChevronDoubleDown } from '~/app/components/Icons'
 import React from 'react'
 import { getClient } from '~/sanity/lib/sanity.client'
 import { readToken } from '~/sanity/lib/sanity.api'

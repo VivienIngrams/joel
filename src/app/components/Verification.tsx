@@ -1,13 +1,13 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useEffect,useState } from 'react';
+import { useState } from 'react';
 
 import { useLanguage } from './context/LanguageProvider'; // Import the LanguageProvider context
 import LanguageSwitcher from './LanguageSwitcher'; // Import the LanguageSwitcher component
 
-const Verification = () => {
-  const [showPopup, setShowPopup] = useState(true);
+const Verification = ({ initiallyVerified }: { initiallyVerified: boolean }) => {
+  const [showPopup, setShowPopup] = useState(!initiallyVerified);
   const [message, setMessage] = useState('');
   const [redirecting, setRedirecting] = useState(false);
   const [showYesButton, setShowYesButton] = useState(true);
@@ -15,18 +15,11 @@ const Verification = () => {
 
   const { language } = useLanguage(); // Access the current language
 
-  useEffect(() => {
-    const hasVerifiedAge = sessionStorage.getItem('hasVerifiedAge');
-
-    if (hasVerifiedAge === 'true') {
-      setShowPopup(false);
-    }
-  }, []);
-
   const handleAgeConfirmation = (isAdult: boolean) => {
     if (isAdult) {
       setShowPopup(false);
-      sessionStorage.setItem('hasVerifiedAge', 'true');
+      // Session cookie (no max-age) so the server can skip the popup until the browser is closed
+      document.cookie = 'hasVerifiedAge=true; path=/';
     } else {
       setMessage(
         language === 'en'

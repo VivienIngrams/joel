@@ -4,6 +4,7 @@ import './globals.css'
 
 import { Analytics } from '@vercel/analytics/react'
 import type { Metadata } from 'next'
+import { cookies } from 'next/headers'
 import { Arsenal, Cinzel, Montserrat } from 'next/font/google'
 
 import Container from './components/Container'
@@ -38,13 +39,15 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const language = cookies().get('language')?.value === 'en' ? 'en' : 'fr'
+
   return (
     <html
-      lang="en" // Default to 'en' initially; language will be dynamically set in client-side code
+      lang={language}
       className={`${montserrat.variable} ${arsenal.variable} ${cinzel.variable}`}
     >
       <body className="h-full bg-white font-cinzel">
-        <LanguageProvider>
+        <LanguageProvider initialLanguage={language}>
           <Container>
             {children}
             <Analytics />

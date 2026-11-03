@@ -17,7 +17,7 @@ export default async function PostsPage() {
   const posts: Post[] = await getPosts(client, 'gallery', language, {
     next: { revalidate: 600 }
   });
-console.log(posts)
+
   const customOrder = [
     'autoportraits',
     'survol',

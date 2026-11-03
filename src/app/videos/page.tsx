@@ -48,6 +48,7 @@ const StaticVideos = async () => {
                   className="w-full h-full object-cover xl:px-0"
                   width={300}
                   height={200}
+                  unoptimized
                 />
               </div>
               <p className="mt-2 text-gray-500 text-center text-lg lg:text-xl">

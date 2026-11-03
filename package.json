@@ -24,7 +24,6 @@
     "@tailwindcss/typography": "0.5.10",
     "@vercel/analytics": "^1.4.1",
     "axios": "^1.7.9",
-    "caniuse-lite": "^1.0.30001667",
     "gsap": "^3.12.5",
     "next": "^14.2.14",
     "next-sanity": "5.5.11",

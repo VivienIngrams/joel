@@ -80,7 +80,7 @@ const ContactForm: React.FC<{ language: string }> = ({ language }) => {
         throw new Error(`Form submission failed: ${response.status}`)
 
       const responseData = await response.json()
-      console.log(responseData)
+      
       alert(texts.formSuccess)
       recaptchaRef.current?.reset()
     } catch (error) {

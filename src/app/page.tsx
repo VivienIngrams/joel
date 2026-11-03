@@ -1,4 +1,5 @@
-import Image from 'next/legacy/image'
+import { cookies } from 'next/headers'
+import Image from 'next/image'
 import Link from 'next/link'
 
 import Verification from '~/app/components/Verification'
@@ -12,14 +13,14 @@ export default async function HomePage() {
   const homePageData = await getHomePage(client, {
     next: {
       revalidate: 600,
-      cache: 'no-store',
     },
   })
+  const hasVerifiedAge = cookies().get('hasVerifiedAge')?.value === 'true'
 
   return (
     <>
       {/* Age Verification Popup */}
-      <Verification />
+      <Verification initiallyVerified={hasVerifiedAge} />
 
       {/* Entire Page Clickable */}    
    
@@ -32,8 +33,11 @@ export default async function HomePage() {
         <Image
             className="object-cover object-[56%] xl:object-bottom"
             src={urlForImage(homePageData.mainImages[0]).url() || ''}
-            layout="fill"
-            sizes="(max-width: 768px) 500vw, (max-width: 1200px) 50vw, 100vw"
+            fill
+            // On portrait screens the landscape image is cropped to cover the
+            // full height, so it is rendered about 16/9 of the viewport height wide.
+            sizes="(max-width: 768px) 180vh, 100vw"
+            priority
             alt="Home Page Background"
           />
 

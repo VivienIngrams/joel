@@ -89,8 +89,7 @@ const MobileScroll = ({ images,  title, subtitles }: ImageGalleryProps) => {
               alt="Full View"
                          width={800}
               height={600}
-              className=""
-              objectFit="contain"
+              className="object-contain"
             />
             <button
               className="absolute -top-12 right-0 text-gray-500  p-2 hover:bg-opacity-70"
